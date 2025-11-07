@@ -1,0 +1,60 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      This POM originates from the Tutorial6_Log4J project on GitHub.  It
+      specifies the groupId, artifactId and version as in the original
+      repository.  The Java compiler is configured to use version 11 to
+      remain compatible with the provided source code.  A test dependency
+      on JUnit is retained from the original project.  For this
+      assignment we add a dependency on log4j 1.x and configure the
+      exec‑maven‑plugin to allow running the application via Maven.
+    -->
+    <groupId>nz.ac.vuw.swen301.tuts</groupId>
+    <artifactId>bucket</artifactId>
+    <packaging>jar</packaging>
+    <version>1.0-SNAPSHOT</version>
+    <name>log4j</name>
+    <url>http://maven.apache.org</url>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <!-- Test dependency from the original project -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.12</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Logging dependency.  Version 1.2.17 of log4j is used in this
+             tutorial because it is simple to configure programmatically
+             and via properties files. -->
+        <dependency>
+            <groupId>log4j</groupId>
+            <artifactId>log4j</artifactId>
+            <version>1.2.17</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.2.0</version>
+                <configuration>
+                    <mainClass>nz.ac.vuw.swen301.tuts.log4j.MergeTransactions</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+
+</project>
